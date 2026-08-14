@@ -1,0 +1,51 @@
+name: Skills Self-CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'plugins/**'
+      - 'conventions/**'
+      - '.github/workflows/skills-ci.yml'
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  skills-validation:
+    name: Skills Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate SKILL.md frontmatter
+        shell: bash
+        run: |
+          set -euo pipefail
+          failures=0
+          while IFS= read -r skill_file; do
+            skill_dir="$(dirname "$skill_file")"
+            folder_name="$(basename "$skill_dir")"
+            if ! grep -qE '^---$' "$skill_file"; then
+              echo "MISSING frontmatter: $skill_file"
+              failures=$((failures + 1))
+            fi
+            if ! grep -qE '^name: ' "$skill_file"; then
+              echo "MISSING name field: $skill_file"
+              failures=$((failures + 1))
+            fi
+            if ! grep -qE '^description: ' "$skill_file"; then
+              echo "MISSING description field: $skill_file"
+              failures=$((failures + 1))
+            fi
+            if ! grep -qE "^name: $folder_name" "$skill_file"; then
+              echo "NAME mismatch (folder '$folder_name'): $skill_file"
+              failures=$((failures + 1))
+            fi
+          done < <(find plugins -name SKILL.md -print)
+
+          if [[ "$failures" -gt 0 ]]; then
+            echo "::error::SKILL.md validation failed with $failures issue(s)"
+            exit 1
+          fi
+          echo "All SKILL.md files are valid."

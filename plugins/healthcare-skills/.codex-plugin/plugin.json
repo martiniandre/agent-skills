@@ -1,0 +1,30 @@
+{
+  "name": "healthcare-skills",
+  "version": "1.0.0",
+  "description": "Reusable agent skills for the Healthcare ecosystem: module generation (Go gRPC and React/Vite), SQL migrations, issue-to-feature pipelines and Conventional Commits publishing.",
+  "author": {
+    "name": "Andre Martini",
+    "email": "andremartini.10@gmail.com",
+    "url": "https://github.com/martiniandre"
+  },
+  "homepage": "https://github.com/martiniandre/agent-skills",
+  "repository": "https://github.com/martiniandre/agent-skills",
+  "license": "MIT",
+  "keywords": ["healthcare", "go", "react", "skills", "automation"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Healthcare Skills",
+    "shortDescription": "Module generation, migrations, issue-to-feature and commit automation skills.",
+    "longDescription": "Reusable agent skills for Go + React/Vite monorepos: backend module generator (Hexagonal Architecture, FHIR/PostgreSQL, RBAC), frontend module generator (TanStack Query, Zod, Vitest + offline Playwright E2E), SQL migration generator, issue-to-feature pipeline and Conventional Commits publisher.",
+    "developerName": "Andre Martini",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "Bash"],
+    "websiteURL": "https://github.com/martiniandre/agent-skills",
+    "defaultPrompt": [
+      "Use healthcare-autopilot to route a feature request into the right skill pipeline.",
+      "Use go-module-gen to scaffold a new Go gRPC backend module.",
+      "Use frontend-module-gen to scaffold a new React/Vite frontend module."
+    ],
+    "brandColor": "#0F766E"
+  }
+}
